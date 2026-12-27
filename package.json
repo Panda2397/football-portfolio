@@ -1,0 +1,1 @@
+{"name":"football-portfolio","private":true,"type":"module","scripts":{"dev":"node dev.js","test":"node --check dist/game.js && node --check dev.js"}}
