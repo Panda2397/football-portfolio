@@ -1,15 +1,797 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harry Yue | Penalty Kick</title><style>
-*{box-sizing:border-box}body{margin:0;background:#081328;color:white;font:16px Arial,sans-serif;--lime:#cbff42}canvas,#shade{position:fixed;inset:0;width:100%;height:100%}#shade{background:linear-gradient(90deg,#030b18ed,transparent 33%),linear-gradient(0deg,#041124b5,transparent 23%,transparent 78%,#030c1f77);pointer-events:none}aside{position:absolute;inset:0 auto 0 0;padding:5vh 3vw;display:flex;flex-direction:column;justify-content:space-between;width:clamp(260px,24vw,350px);border-right:1px solid #ffffff24;background:#06112385;backdrop-filter:blur(14px)}h1,h2{margin:0;letter-spacing:-.06em;font-size:clamp(36px,3.6vw,60px);font-weight:900}span,small,.mono{color:var(--lime)}small,.mono,#hud,#hint,footer{font: bold 13px monospace;letter-spacing:.06em}header p{line-height:1.5;color:#c0ccdb;margin:10px 0}nav{display:grid;gap:9px}button{background:none;border:none;font:inherit;color:inherit;cursor:pointer}nav button{padding:16px;display:flex;align-items:center;gap:14px;border-radius:8px;font-weight:bold;text-align:left}nav button:hover,#replay:hover{background:#ffffff22}nav button.active{color:#101909;background:var(--lime)}nav svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}footer{color:#b3c6d3}#hud{position:absolute;right:3vw;top:5vh;background:#071127d9;padding:13px 18px;border-radius:6px}#hint{position:absolute;left:62%;bottom:5vh;transform:translateX(-50%);text-align:center;width:max-content;text-shadow:0 2px 5px #000}#replay{display:block;margin:10px auto 0;border:1px solid #ffffff5c;padding:10px 16px;border-radius:24px;background:#07192c90}dialog{margin:auto 2vw auto auto;width:min(540px,94vw);max-height:92dvh;background:#081324f5;color:white;padding:32px;border-radius:16px;border:1px solid #ffffff40}dialog::backdrop{background:#01061555}dialog button{float:right;font-size:27px}dialog p{line-height:1.6;color:#cad6e4}dialog h2{font-size:36px}article,.row{border-top:1px solid #354259;margin-top:22px;padding-top:6px}h3{font-size:21px;margin-bottom:10px}.art{display:none}summary,a{color:var(--lime);cursor:pointer}
-@media(max-width:750px){aside{width:100%;padding:16px;inset:0 0 auto;background:linear-gradient(#040d1fea,transparent);backdrop-filter:none;border:none}header p,footer{display:none}nav{display:flex;position:fixed;bottom:0;left:0;width:100%;background:#071427ef;padding:7px 2px 14px;gap:0;justify-content:space-evenly}nav button{flex-direction:column;gap:7px;font-size:12px;padding:10px 5px}#hint{left:50%;bottom:110px;font-size:11px}#hud{top:24px;font-size:11px;padding:9px}dialog{padding:20px;margin:auto}}@media(max-height:580px) and (min-width:751px){nav button{padding:7px}header p,footer{display:none}}
-canvas{cursor:crosshair;touch-action:none}#hint,#hud,.target{pointer-events:none}#replay{pointer-events:auto}#replay:disabled{visibility:hidden}.target{position:fixed;border-radius:50%;transform:translate(-50%,-50%);width:58px;height:58px;border:3px solid var(--lime);background:#cbff4226;box-shadow:0 0 0 2px #05152377,0 0 28px #cbff4277}.target:after{content:"";position:absolute;inset:39%;background:var(--lime);border-radius:50%}#aim{border-color:white;background:#ffffff28;box-shadow:0 0 0 2px #08132288;width:32px;height:32px}#aim:after{background:white}
-dialog[open]{animation:enter .48s cubic-bezier(.16,1,.3,1) both}dialog[open]::backdrop{animation:fade .4s both}dialog.out{animation:exit .26s ease-in both}dialog.out::backdrop{animation:fade .26s reverse both}
-@keyframes enter{from{transform:translateX(110%)}to{transform:translateX(0)}}@keyframes exit{to{transform:translateX(110%)}}@keyframes fade{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation-duration:1ms}}
-@media(max-width:750px){aside{pointer-events:none}nav{pointer-events:auto}#hint{max-width:95%;line-height:1.5}}
-</style><body><div id="shade"></div><div hidden class="target" id="target"></div><div hidden class="target" id="aim"></div><aside><header><h1>Harry Yue<span>.</span></h1><p>Software engineering<br>&amp; applied AI</p></header><nav></nav><footer>CUHK · HONG KONG</footer></aside><div id="hud"><span>GOALS</span> <b>00</b> &nbsp; SAVES <b>00</b></div><div id="hint"><div aria-live="polite">CHOOSE A SECTION · CLICK THE GREEN RING TO SAVE</div><button id="replay">↻ Practice shot</button></div><dialog><button aria-label="Close">×</button><main></main></dialog><template><section id="work"><h2>Selected projects<span>.</span></h2>
-<article><div class="art"><svg viewBox="0 0 420 245"><defs><g id="tile"><rect width="79" height="112" rx="9" fill="#229f8e"/><rect width="79" height="101" rx="9" fill="#faf7ea"/></g></defs><g transform="translate(65 92) rotate(-15) skewX(10)"><use href="#tile"/><use href="#tile" x="90"/><use href="#tile" x="180"/><g font-size="60" font-family="serif" font-weight="bold"><text x="9" y="71" fill="#142335">東</text><text x="99" y="71" fill="#d04441">中</text></g><rect x="194" y="16" width="51" height="69" fill="none" stroke="#26469c" stroke-width="5"/></g></svg></div><div><h3>Riichi Mahjong Commentary System</h3><small>Final-year project · Python · RiichiEnv · Docker</small><p>Why discard one tile over another? I built a Python evaluator that reads game logs and scores possible discards based on how efficiently they advance the hand.</p><details><summary>How it works</summary><p>I integrated the Mortal Mahjong agent using RiichiEnv and Docker as a baseline. I’m developing a language model commentary system that uses the evaluator’s scores to explain the trade-offs between moves.</p></details></div></article>
-<article><div class="art" style="background:#111b36"><svg viewBox="0 0 420 245" aria-hidden="true"><g transform="rotate(-18 210 122)"><path d="M-50 122H490" stroke="#273758" stroke-width="146"/><path d="M-50 122H490" stroke="#899ac4" stroke-width="2" stroke-dasharray="19 14"/><g fill="#708dff"><rect x="67" y="72" width="88" height="32" rx="6"/><rect x="248" y="141" width="57" height="32" rx="9"/></g><g fill="#65efda"><rect x="210" y="72" width="55" height="32" rx="9"/><rect x="98" y="141" width="66" height="32" rx="6"/></g><path stroke="#10203e" stroke-width="10" d="M139 75v26M249 75v26M263 144v26M114 144v26"/><path fill="none" stroke="#70fbe0" d="M202 65h71v46h-71zM90 134h82v46H90z"/></g></svg></div><div><h3>AI Traffic Flow Prediction</h3><small>Python · Microsoft Azure AI · scikit-learn</small><p>I used Azure AI to identify buses, trucks and private vehicles in traffic images, then trained a model to predict traffic flow from the counts.</p><details><summary>Model and evaluation</summary><p>I grouped detections by vehicle type to study traffic patterns and create input features for a scikit-learn model. I evaluated its predictions with MAE, RMSE and R² and examined the errors.</p></details></div></article>
-<article><div class="art" style="background:#272043"><svg viewBox="0 0 420 245" aria-hidden="true"><g transform="rotate(10 210 122)"><rect x="150" y="16" width="120" height="213" rx="20" fill="#0d1126" stroke="#a89bea" stroke-width="3"/><rect x="160" y="40" width="100" height="93" rx="10" fill="#c9b5ff"/><path d="M210 111Q164 78 191 68Q202 64 210 76Q218 64 229 68Q256 78 210 111" fill="#553994"/><path d="M168 151h78M168 169h52" stroke="#a899de" stroke-width="7" stroke-linecap="round"/><rect x="160" y="187" width="100" height="26" rx="12" fill="#62eed7"/></g></svg></div><div><h3>Mental Health Support App</h3><small>React Native · Expo · Node.js</small><p>I built a cross-platform mobile app for recording moods, booking appointments and finding nearby hospitals and support services.</p><details><summary>Backend and maps</summary><p>I designed the database schema and API endpoints for user profiles, mood entries, forum comments and bookings. I integrated the Google Maps API to help users find services near them.</p></details></div></article></section>
-<section id="experience"><h2>Experience<span>.</span></h2><div class="row"><div><h3>OOCL</h3><small>IT Intern</small></div><div><p>I used Matomo analytics and association rules to explore patterns in how people used internal tools.</p><p>I also worked on an internal AI assistant for Microsoft Teams, integrating asynchronous responses and designing a database schema for conversation history.</p></div></div></section>
-<section id="about"><h2>About me<span>.</span></h2><div class="row"><div><h3>BSc in Computer Science</h3><small>CUHK · Expected December 2027</small></div><div><p>I study at The Chinese University of Hong Kong. I’m interested in how backend systems, data and machine learning come together in tools people use every day.</p><p>I work with Python, Java, C++, JavaScript, React, PostgreSQL and Docker.</p></div></div></section>
-<section id="contact"><h2>Get in touch<span>.</span></h2><p>I’m open to software engineering and applied AI opportunities in Hong Kong.</p><a class="btn fill" href="mailto:harryyuesailung@gmail.com">harryyuesailung@gmail.com</a></section></template><script type="module" src="./game.js"></script></body></html>
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Harry Yue | Penalty Kick</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #081328;
+      color: white;
+      font:
+        16px Arial,
+        sans-serif;
+      --lime: #cbff42;
+    }
+    canvas,
+    #shade {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #shade {
+      background:
+        linear-gradient(90deg, #030b18ed, transparent 33%),
+        linear-gradient(
+          0deg,
+          #041124b5,
+          transparent 23%,
+          transparent 78%,
+          #030c1f77
+        );
+      pointer-events: none;
+    }
+    aside {
+      position: absolute;
+      inset: 0 auto 0 0;
+      padding: 5vh 3vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: clamp(260px, 24vw, 350px);
+      border-right: 1px solid #ffffff24;
+      background: #06112385;
+      backdrop-filter: blur(14px);
+    }
+    h1,
+    h2 {
+      margin: 0;
+      letter-spacing: -0.06em;
+      font-size: clamp(36px, 3.6vw, 60px);
+      font-weight: 900;
+    }
+    span,
+    small,
+    .mono {
+      color: var(--lime);
+    }
+    small,
+    .mono,
+    #hud,
+    #hint,
+    footer {
+      font: bold 13px monospace;
+      letter-spacing: 0.06em;
+    }
+    header p {
+      line-height: 1.5;
+      color: #c0ccdb;
+      margin: 10px 0;
+    }
+    nav {
+      display: grid;
+      gap: 9px;
+    }
+    button {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    nav button {
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: left;
+    }
+    nav button:hover,
+    #replay:hover {
+      background: #ffffff22;
+    }
+    nav button.active {
+      color: #101909;
+      background: var(--lime);
+    }
+    nav svg {
+      width: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+    }
+    footer {
+      color: #b3c6d3;
+    }
+    #hud {
+      position: absolute;
+      right: 3vw;
+      top: 5vh;
+      background: #071127d9;
+      padding: 13px 18px;
+      border-radius: 6px;
+    }
+    #hint {
+      position: absolute;
+      left: 62%;
+      bottom: 5vh;
+      transform: translateX(-50%);
+      text-align: center;
+      width: max-content;
+      text-shadow: 0 2px 5px #000;
+    }
+    #replay {
+      display: block;
+      margin: 10px auto 0;
+      border: 1px solid #ffffff5c;
+      padding: 10px 16px;
+      border-radius: 24px;
+      background: #07192c90;
+    }
+    dialog {
+      margin: auto 2vw auto auto;
+      width: min(540px, 94vw);
+      max-height: 92dvh;
+      background: #081324f5;
+      color: white;
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid #ffffff40;
+    }
+    dialog::backdrop {
+      background: #01061555;
+    }
+    dialog button {
+      float: right;
+      font-size: 27px;
+    }
+    dialog p {
+      line-height: 1.6;
+      color: #cad6e4;
+    }
+    dialog h2 {
+      font-size: 36px;
+    }
+    article,
+    .row {
+      border-top: 1px solid #354259;
+      margin-top: 22px;
+      padding-top: 6px;
+    }
+    h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+    .art {
+      display: none;
+    }
+    summary,
+    a {
+      color: var(--lime);
+      cursor: pointer;
+    }
+    @media (max-width: 750px) {
+      aside {
+        width: 100%;
+        padding: 16px;
+        inset: 0 0 auto;
+        background: linear-gradient(#040d1fea, transparent);
+        backdrop-filter: none;
+        border: none;
+      }
+      header p,
+      footer {
+        display: none;
+      }
+      nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: #071427ef;
+        padding: 7px 2px 14px;
+        gap: 0;
+        justify-content: space-evenly;
+      }
+      nav button {
+        flex-direction: column;
+        gap: 7px;
+        font-size: 12px;
+        padding: 10px 5px;
+      }
+      #hint {
+        left: 50%;
+        bottom: 110px;
+        font-size: 11px;
+      }
+      #hud {
+        top: 24px;
+        font-size: 11px;
+        padding: 9px;
+      }
+      dialog {
+        padding: 20px;
+        margin: auto;
+      }
+    }
+    @media (max-height: 580px) and (min-width: 751px) {
+      nav button {
+        padding: 7px;
+      }
+      header p,
+      footer {
+        display: none;
+      }
+    }
+    canvas {
+      cursor: crosshair;
+      touch-action: none;
+    }
+    #hint,
+    #hud,
+    .target {
+      pointer-events: none;
+    }
+    #replay {
+      pointer-events: auto;
+    }
+    #replay:disabled {
+      visibility: hidden;
+    }
+    .target {
+      position: fixed;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border: 3px solid var(--lime);
+      background: #cbff4226;
+      box-shadow:
+        0 0 0 2px #05152377,
+        0 0 28px #cbff4277;
+    }
+    .target:after {
+      content: "";
+      position: absolute;
+      inset: 39%;
+      background: var(--lime);
+      border-radius: 50%;
+    }
+    #aim {
+      border-color: white;
+      background: #ffffff28;
+      box-shadow: 0 0 0 2px #08132288;
+      width: 32px;
+      height: 32px;
+    }
+    #aim:after {
+      background: white;
+    }
+    dialog[open] {
+      animation: enter 0.32s cubic-bezier(0.22, 0.8, 0.25, 1) both;
+    }
+    dialog[open]::backdrop {
+      animation: fade 0.25s both;
+    }
+    dialog.out {
+      animation: exit 0.2s ease-in both;
+    }
+    dialog.out::backdrop {
+      animation: dim 0.2s both;
+    }
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateX(36px);
+      }
+    }
+    @keyframes exit {
+      to {
+        opacity: 0;
+        transform: translateX(24px);
+      }
+    }
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes dim {
+      to {
+        opacity: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog[open],
+      dialog[open]::backdrop {
+        animation-duration: 1ms;
+      }
+    }
+    @media (max-width: 750px) {
+      aside {
+        pointer-events: none;
+      }
+      nav {
+        pointer-events: auto;
+      }
+      #hint {
+        max-width: 95%;
+        line-height: 1.5;
+      }
+    }
+    #modes,
+    #lanes {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    #modes {
+      position: absolute;
+      top: 5vh;
+      left: max(280px, 27vw);
+      padding: 4px;
+      background: #071127ed;
+      border-radius: 12px;
+    }
+    #modes button,
+    #lanes button {
+      font: bold 14px Arial;
+      border-radius: 8px;
+      padding: 12px 15px;
+    }
+    #modes {
+      gap: 9px;
+      padding: 6px;
+      border-radius: 18px;
+    }
+    #modes button {
+      font-size: clamp(18px, 1.9vw, 21px);
+      padding: 18px clamp(16px, 2vw, 22px);
+      border-radius: 12px;
+    }
+    #modes button:hover,
+    #lanes button:hover {
+      background: #314260;
+    }
+    #modes [aria-pressed="true"],
+    #modes [aria-pressed="true"]:hover {
+      background: var(--lime);
+      color: #081328;
+    }
+    #lanes {
+      margin-top: 12px;
+    }
+    #lanes button {
+      background: #071127ed;
+      border: 1px solid #ffffff60;
+      min-width: 80px;
+    }
+    #lanes button:disabled {
+      opacity: 0.6;
+    }
+    #lanes button.picked {
+      border-color: var(--lime);
+      color: var(--lime);
+      opacity: 1;
+    }
+    #lanes[hidden],
+    #replay[hidden],
+    #hint[hidden] {
+      display: none;
+    }
+    body[data-mode="docs"] canvas,
+    body[data-mode="striker"] canvas {
+      cursor: default;
+      touch-action: auto;
+    }
+    @media (max-width: 950px) {
+      #modes {
+        top: 78px;
+        left: 62%;
+        transform: translateX(-50%);
+      }
+      #modes button {
+        font-size: clamp(13px, 4.3vw, 20px);
+        padding: 16px clamp(7px, 3vw, 17px);
+      }
+    }
+    @media (max-width: 750px) {
+      #modes {
+        left: 50%;
+        top: 70px;
+      }
+      #hud {
+        top: 20px;
+        right: 10px;
+        font-size: 10px;
+      }
+      h1 {
+        font-size: clamp(24px, 8vw, 36px);
+      }
+    }
+    @media (max-height: 520px) {
+      #modes {
+        top: 52px;
+      }
+      #hint {
+        bottom: 76px;
+      }
+      #lanes {
+        margin-top: 4px;
+      }
+    }
+    body {
+      overflow: hidden;
+    }
+    #flash {
+      position: fixed;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #guide {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    #guide path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #route {
+      stroke: #cbff42;
+      stroke-width: 4;
+      filter: drop-shadow(0 1px 4px #001827);
+    }
+    #trace {
+      stroke: #ffffffa6;
+      stroke-width: 3;
+      stroke-dasharray: 2 7;
+    }
+    #handle {
+      position: fixed;
+      width: 58px;
+      height: 58px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    #handle:after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 2px dashed #cbff42;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #cbff4255;
+    }
+    #handle:active {
+      cursor: grabbing;
+    }
+    #handle:active:after {
+      border-style: solid;
+    }
+    #guide[hidden] {
+      display: none;
+    }
+    body[data-mode="docs"] dialog {
+      position: fixed;
+      inset: calc(5vh + 86px) 2vw 4vh auto;
+      margin: auto 0;
+      width: min(540px, calc(98vw - max(280px, 27vw)));
+      max-height: calc(91dvh - 86px);
+      box-shadow: 0 12px 40px #04102655;
+    }
+    @media (max-width: 950px) {
+      body[data-mode="docs"] dialog {
+        top: 158px;
+        max-height: calc(96dvh - 158px);
+      }
+    }
+    @media (max-width: 750px) {
+      body[data-mode="docs"] dialog {
+        inset: 148px 3vw 90px;
+        width: 94vw;
+        max-height: calc(100dvh - 238px);
+      }
+    }
+    @media (max-height: 520px) {
+      body[data-mode="docs"] dialog {
+        top: 130px;
+        max-height: calc(100dvh - 220px);
+      }
+    }
+    .cv-download {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 11px 16px;
+      border: 1px solid var(--lime);
+      border-radius: 8px;
+      font: bold 15px Arial;
+      text-decoration: none;
+    }
+    .cv-download:hover,
+    .cv-download:focus-visible {
+      background: var(--lime);
+      color: #081328;
+    }
+  </style>
+  <body data-mode="docs">
+    <svg id="guide" hidden aria-hidden="true">
+      <path id="trace" />
+      <path id="route" />
+      <circle
+        id="landing"
+        r="9"
+        fill="#08132899"
+        stroke="#cbff42"
+        stroke-width="3"
+      />
+    </svg>
+    <div id="handle" hidden aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="shade"></div>
+    <div hidden class="target" id="target"></div>
+    <div hidden class="target" id="aim"></div>
+    <aside>
+      <header>
+        <h1>Harry Yue<span>.</span></h1>
+        <p>
+          Looking for <br />Software Engineering &amp; Applied AI<br />
+          Job Position
+        </p>
+      </header>
+      <nav></nav>
+      <footer>
+        <a
+          class="cv-download"
+          href="./YueSaiLung_CV.pdf"
+          download="YueSaiLung_CV.pdf"
+          >↓ Download CV</a
+        ><br />CUHK · HONG KONG
+      </footer>
+    </aside>
+    <div id="modes" role="group" aria-label="Portfolio mode">
+      <button data-mode="docs" aria-pressed="true">Documents</button
+      ><button data-mode="keeper">Keeper</button>
+      <button data-mode="striker">Shootout</button>
+    </div>
+    <div id="hud" hidden>
+      <span>GOALS</span> <b>00</b> &nbsp; SAVES <b>00</b>
+    </div>
+    <div id="hint" hidden>
+      <div aria-live="polite">
+        CHOOSE A SECTION · CLICK THE GREEN RING TO SAVE
+      </div>
+      <button id="replay">↻ Practice shot</button>
+      <div id="lanes" hidden>
+        <button>Left</button><button>Mid</button><button>Right</button>
+      </div>
+    </div>
+    <dialog aria-labelledby="panelTitle">
+      <button aria-label="Close">×</button>
+      <main></main>
+    </dialog>
+    <template
+      ><section id="work">
+        <h2>Selected projects<span>.</span></h2>
+        <article>
+          <div class="art">
+            <svg viewBox="0 0 420 245">
+              <defs>
+                <g id="tile">
+                  <rect width="79" height="112" rx="9" fill="#229f8e" />
+                  <rect width="79" height="101" rx="9" fill="#faf7ea" />
+                </g>
+              </defs>
+              <g transform="translate(65 92) rotate(-15) skewX(10)">
+                <use href="#tile" />
+                <use href="#tile" x="90" />
+                <use href="#tile" x="180" />
+                <g font-size="60" font-family="serif" font-weight="bold">
+                  <text x="9" y="71" fill="#142335">東</text>
+                  <text x="99" y="71" fill="#d04441">中</text>
+                </g>
+                <rect
+                  x="194"
+                  y="16"
+                  width="51"
+                  height="69"
+                  fill="none"
+                  stroke="#26469c"
+                  stroke-width="5"
+                />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h3>Riichi Mahjong Commentary System</h3>
+            <small>Final-year project · Python · RAG · Machine Learning</small>
+            <p>
+              What is the reason behind the move? I’m developing a system that
+              explains the trade-offs between moves in Riichi Mahjong using a
+              language model and an evaluator.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                From raw game data, I extract features and evidences of the
+                gameplay. I train serveral models to predict the EV values of
+                moves. Combined with RAG, LLM can generate explanations for the
+                moves based on the evidences and predicted EV values.
+              </p>
+            </details>
+          </div>
+        </article>
+        <article>
+          <div class="art" style="background: #111b36">
+            <svg viewBox="0 0 420 245" aria-hidden="true">
+              <g transform="rotate(-18 210 122)">
+                <path d="M-50 122H490" stroke="#273758" stroke-width="146" />
+                <path
+                  d="M-50 122H490"
+                  stroke="#899ac4"
+                  stroke-width="2"
+                  stroke-dasharray="19 14"
+                />
+                <g fill="#708dff">
+                  <rect x="67" y="72" width="88" height="32" rx="6" />
+                  <rect x="248" y="141" width="57" height="32" rx="9" />
+                </g>
+                <g fill="#65efda">
+                  <rect x="210" y="72" width="55" height="32" rx="9" />
+                  <rect x="98" y="141" width="66" height="32" rx="6" />
+                </g>
+                <path
+                  stroke="#10203e"
+                  stroke-width="10"
+                  d="M139 75v26M249 75v26M263 144v26M114 144v26"
+                />
+                <path
+                  fill="none"
+                  stroke="#70fbe0"
+                  d="M202 65h71v46h-71zM90 134h82v46H90z"
+                />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h3>AI Traffic Flow Prediction</h3>
+            <small>Python · Microsoft Azure AI CV · scikit-learn</small>
+            <p>
+              Wanna know how busy the highway is? I built a system that detects
+              vehicles from traffic camera feeds and predicts traffic flow using
+              machine learning.
+            </p>
+            <details>
+              <summary>Model and evaluation</summary>
+              <p>
+                From the camera feeds, I detect vehicles and extract features
+                such as vehicle counts, types, also with other conditions such
+                as weather and isHoliday. I train a regression model to predict
+                traffic flow and evaluate its performance using metrics such as
+                RMSE and R² score.
+              </p>
+            </details>
+          </div>
+        </article>
+        <article>
+          <div class="art" style="background: #272043">
+            <svg viewBox="0 0 420 245" aria-hidden="true">
+              <g transform="rotate(10 210 122)">
+                <rect
+                  x="150"
+                  y="16"
+                  width="120"
+                  height="213"
+                  rx="20"
+                  fill="#0d1126"
+                  stroke="#a89bea"
+                  stroke-width="3"
+                />
+                <rect
+                  x="160"
+                  y="40"
+                  width="100"
+                  height="93"
+                  rx="10"
+                  fill="#c9b5ff"
+                />
+                <path
+                  d="M210 111Q164 78 191 68Q202 64 210 76Q218 64 229 68Q256 78 210 111"
+                  fill="#553994"
+                />
+                <path
+                  d="M168 151h78M168 169h52"
+                  stroke="#a899de"
+                  stroke-width="7"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="160"
+                  y="187"
+                  width="100"
+                  height="26"
+                  rx="12"
+                  fill="#62eed7"
+                />
+              </g>
+            </svg>
+          </div>
+        </article>
+      </section>
+      <section id="experience">
+        <h2>Experience<span>.</span></h2>
+        <div class="row">
+          <div>
+            <h3>OOCL</h3>
+            <small>IT Intern</small>
+          </div>
+          <div>
+            <p>
+              I analyzed user behavior in Analytics site and apply machine
+              learning and association rules to explore patterns in how people
+              used internal tools.
+            </p>
+            <p>
+              I also worked on an internal AI assistant for Microsoft Teams,
+              integrating asynchronous responses and designing a database schema
+              for conversation history.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <h2>About me<span>.</span></h2>
+        <div class="row">
+          <div>
+            <h3>BSc in Computer Science</h3>
+            <small>CUHK · Expected June 2027</small>
+          </div>
+          <div>
+            <p>
+              I study at The Chinese University of Hong Kong. I’m interested in
+              how backend systems, data and machine learning come together in
+              tools people use every day. I am interested in using technology to
+              solve real-world problems and improve people's lives.
+            </p>
+            <p>I work with Python, Java, C++, JavaScript the most.</p>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <h2>Get in touch<span>.</span></h2>
+        <p>
+          I’m open to software engineering, data analysis and applied AI
+          opportunities in Hong Kong.
+        </p>
+        <a
+          class="cv-download"
+          href="./YueSaiLung_CV.pdf"
+          download="YueSaiLung_CV.pdf"
+          >↓ Download CV</a
+        ><br /><a class="btn fill" href="mailto:harryyuesailung@gmail.com"
+          >harryyuesailung@gmail.com</a
+        >
+      </section></template
+    >
+    <script type="module" src="./game.js"></script>
+  </body>
+</html>
