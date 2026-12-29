@@ -1,4 +1,4 @@
-﻿import * as T from "./three.js";
+import * as T from "./three.js";
 const $ = (s) => document.querySelector(s),
   D = $("dialog"),
   S = new T.Scene(),
@@ -401,7 +401,17 @@ const buttons = names.map((name, i) => {
   let b = document.createElement("button");
   b.innerHTML =
     '<svg viewBox="0 0 24 24"><path d="' + icons[i] + '"/></svg>' + name;
-  b.onclick = () => (mode === "keeper" ? shoot(i) : !busy && openPanel(i));
+  b.onclick = () => {
+    if (busy) {
+      // Finish the current kick, then show the most recent selection.
+      choice = i;
+      select(i);
+    } else if (mode === "keeper" && !D.open && i) {
+      shoot(i);
+    } else {
+      openPanel(i);
+    }
+  };
   $("nav").append(b);
   return b;
 });
@@ -514,10 +524,7 @@ function openPanel(i) {
     $("template").content.children[i - 1].cloneNode(true),
   );
   $("main h2").id = "panelTitle";
-  if (!D.open) {
-    if (mode === "docs") D.show();
-    else D.showModal();
-  }
+  if (!D.open) D.show();
   D.scrollTop = 0;
 }
 function updateControls() {
@@ -654,18 +661,16 @@ function closePanel() {
 $("dialog button").onclick = closePanel;
 D.onclose = () => { if (!D.open && !busy) select(0); };
 addEventListener("keydown", (e) => {
-  if (mode === "docs" && D.open && e.key === "Escape") closePanel();
+  if (D.open && e.key === "Escape") closePanel();
 });
 addEventListener("click", (e) => {
-  if (mode === "docs" && D.open && e.target === R.domElement) closePanel();
+  if (D.open && e.target === R.domElement) closePanel();
 });
 D.oncancel = (e) => {
   e.preventDefault();
   closePanel();
 };
-D.onclick = (e) => {
-  if (e.target === D) closePanel();
-};
+
 const clamp = (v) => Math.min(1, Math.max(0, v)),
   smooth = (v) => clamp(v) ** 2 * (3 - 2 * clamp(v));
 function frame(now) {

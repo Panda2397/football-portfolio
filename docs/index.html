@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <meta charset="utf-8" /><meta
     name="viewport"
@@ -491,7 +491,7 @@
     #guide[hidden] {
       display: none;
     }
-    body[data-mode="docs"] dialog {
+    body dialog {
       position: fixed;
       inset: calc(5vh + 86px) 2vw 4vh auto;
       margin: auto 0;
@@ -500,23 +500,55 @@
       box-shadow: 0 12px 40px #04102655;
     }
     @media (max-width: 950px) {
-      body[data-mode="docs"] dialog {
+      body dialog {
         top: 158px;
         max-height: calc(96dvh - 158px);
       }
     }
     @media (max-width: 750px) {
-      body[data-mode="docs"] dialog {
+      body dialog {
         inset: 148px 3vw 90px;
         width: 94vw;
         max-height: calc(100dvh - 238px);
       }
     }
     @media (max-height: 520px) {
-      body[data-mode="docs"] dialog {
+      body dialog {
         top: 130px;
         max-height: calc(100dvh - 220px);
       }
+    }
+    dialog[open] {
+      overflow-y: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      overscroll-behavior: contain;
+      touch-action: pan-y pinch-zoom;
+      scrollbar-gutter: stable;
+    }
+    dialog button {
+      position: sticky;
+      top: 0;
+      background: #081324;
+      border-radius: 50%;
+    }
+    body:has(dialog[open]) :is(#hint, #handle) { visibility: hidden; }
+    @media (min-width: 751px) {
+      aside { overflow-y: auto; }
+      aside > * { flex-shrink: 0; }
+    }
+    @media (max-width: 750px) {
+      nav { overflow-x: auto; justify-content: safe space-evenly; }
+      nav button { flex-shrink: 0; }
+    }
+    @media (max-height: 520px) {
+      body dialog { padding: 12px 16px; }
+    }
+    @media (max-height: 360px) {
+      body:has(dialog[open]) #modes { top: 4px; }
+      body:has(dialog[open]) #modes button { padding-block: 8px; }
+      body:has(dialog[open]) #hud { visibility: hidden; }
+      body dialog { top: 62px; max-height: calc(100dvh - 152px); }
     }
     .cv-download {
       display: inline-block;
